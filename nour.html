@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى نور قلبي ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- خلفية النجوم -->
+    <div class="stars" id="starsContainer"></div>
+
+    <!-- مشغل الموسيقى وقائمة الأغاني -->
+    <audio id="bgMusic"></audio>
+    <div class="music-player-bar">
+        <button class="music-btn" id="musicToggle" title="تشغيل/إيقاف">🔇</button>
+        <span class="song-title" id="songTitle">نور في عتمتي ❤️</span>
+        <button class="music-btn" id="nextSongBtn" title="الأغنية التالية">⏭️</button>
+    </div>
+
+    <div class="container">
+        <h1 class="header-title">إلى أجمل صدفة في حياتي</h1>
+
+        <!-- القلب النابض باسم نور -->
+        <div class="heart-wrapper" id="heartBtn" title="اضغطي على قلبي ❤️">
+            <div class="glowing-heart"></div>
+            <span class="heart-name">نور</span>
+        </div>
+
+        <!-- عداد حبنا منذ 13/6/2026 -->
+        <div class="love-counter-card">
+            <p class="counter-label">مع بعض منذ 13 / 6 / 2026 ✨</p>
+            <div class="counter-grid">
+                <div class="time-box">
+                    <span id="days">0</span>
+                    <small>يوم</small>
+                </div>
+                <div class="time-box">
+                    <span id="hours">0</span>
+                    <small>ساعة</small>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">0</span>
+                    <small>دقيقة</small>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">0</span>
+                    <small>ثانية</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- الظرف والرسالة -->
+        <div class="envelope-section">
+            <div class="envelope-card" id="envelopeCard">
+                <div id="sealWrapper">
+                    <button class="wax-seal-btn" id="openLetterBtn">
+                        <span>افتحي</span>
+                    </button>
+                    <p class="seal-hint">رسالة خاصة لقلبك يا نور 💌</p>
+                </div>
+
+                <div class="letter-content" id="letterContent">
+                    <span class="letter-greeting">حبيبتي نور..</span>
+                    <p>
+                        من يوم ما دخلتي حياتي وكل حاجة فيها اتغيرت للأجمل بوجودك . اسمك لوحده كفاية ينور أيامي، وضحكتك هي السبب اللي بيخليني أنسى أي تعب و بتهون عليا اسوا ايامي.
+                    </p>
+                    <p class="letter-paragraph">
+                        حبيت أعملك الحاجة البسيطة دي عشان أقولك إني بحبك النهاردة، وبكرة، وكل يوم جاي في عمري مش هبطل احبك مهما حصل .. وجودك جنبي هو أعظم نعمة ربنا رزقني بيها يا احلي حاجه في حياتي كلها.
+                    </p>
+                    <div class="letter-signature">Sonsuza dek,Sevgiliniz ❤️</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- صندوق العبارات التفاعلي -->
+        <div class="love-reason-box" id="reasonDisplay">
+            اضغطي على الزر تحت عشان تعرفي ليه بحبك ✨
+        </div>
+
+        <button class="magic-btn" id="loveBtn">
+            <span>ليه بحبك يا نور؟</span>
+            <span>💖</span>
+        </button>
+    </div>
+
+    <script>
+        // 1. توليد النجوم في الخلفية
+        const starsContainer = document.getElementById('starsContainer');
+        for (let i = 0; i < 70; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+            star.style.animationDelay = `${Math.random() * 3}s`;
+            starsContainer.appendChild(star);
+        }
+
+        // 2. عداد الحب منذ 13 يونيو 2026
+        const startDate = new Date('2026-06-13T00:00:00');
+        function updateLoveCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('days').textContent = days;
+                document.getElementById('hours').textContent = hours;
+                document.getElementById('minutes').textContent = minutes;
+                document.getElementById('seconds').textContent = seconds;
+            }
+        }
+        setInterval(updateLoveCounter, 1000);
+        updateLoveCounter();
+
+        // 3. قائمة الأغاني (Playlist) - ضع ملفات الـ mp3 في نفس المجلد بهذه الأسماء
+        const playlist = [
+            { title: "نور في عتمتي ❤️", src: "نور.mp3" },
+            { title: "أغنيتنا التانية 🎶", src: "3.mp3" },
+            { title: "أغنيتنا التالتة ✨", src: "2.mp3" }
+        ];
+
+        let currentSongIndex = 0;
+        let isPlaying = false;
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        const nextSongBtn = document.getElementById('nextSongBtn');
+        const songTitle = document.getElementById('songTitle');
+
+        function loadSong(index) {
+            bgMusic.src = playlist[index].src;
+            songTitle.textContent = playlist[index].title;
+        }
+
+        function playMusic() {
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                musicToggle.textContent = '🎵';
+            }).catch(err => console.log("في انتظار تفاعل المستخدم:", err));
+        }
+
+        function pauseMusic() {
+            bgMusic.pause();
+            isPlaying = false;
+            musicToggle.textContent = '🔇';
+        }
+
+        function nextSong() {
+            currentSongIndex = (currentSongIndex + 1) % playlist.length;
+            loadSong(currentSongIndex);
+            playMusic();
+        }
+
+        loadSong(currentSongIndex);
+
+        musicToggle.addEventListener('click', () => {
+            if (isPlaying) pauseMusic();
+            else playMusic();
+        });
+
+        nextSongBtn.addEventListener('click', nextSong);
+        bgMusic.addEventListener('ended', nextSong);
+
+        // 4. دالة نثر القلوب والورود
+        const emojis = ['❤️', '💖', '🌹', '✨', '💕', '🥰', '🌸'];
+        function burstHearts(x, y, count = 15) {
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'floating-particle';
+                particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                const startX = x || window.innerWidth / 2;
+                const startY = y || window.innerHeight / 2;
+                
+                particle.style.left = `${startX}px`;
+                particle.style.top = `${startY}px`;
+                
+                const tx = (Math.random() - 0.5) * 320;
+                const ty = -Math.random() * 280 - 60;
+                const rot = (Math.random() - 0.5) * 360;
+                const duration = Math.random() * 1 + 1.2;
+
+                particle.style.setProperty('--tx', `${tx}px`);
+                particle.style.setProperty('--ty', `${ty}px`);
+                particle.style.setProperty('--rot', `${rot}deg`);
+                particle.style.setProperty('--fly-duration', `${duration}s`);
+
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), duration * 1000);
+            }
+        }
+
+        // 5. فتح رسالة الحب وتشغيل الأغنية تلقائياً
+        const openLetterBtn = document.getElementById('openLetterBtn');
+        const sealWrapper = document.getElementById('sealWrapper');
+        const letterContent = document.getElementById('letterContent');
+
+        openLetterBtn.addEventListener('click', (e) => {
+            sealWrapper.style.display = 'none';
+            letterContent.classList.add('open');
+            burstHearts(e.clientX, e.clientY, 25);
+            if (!isPlaying) playMusic();
+        });
+
+        // 6. عبارات الغزل المتجددة (بنفس تعديلك)
+        const reasons = [
+            "عشان ضحكتك بتخطف قلبي في كل مرة بشوفها 😊❤️",
+            "عشان اسمك 'نور' وانتي فعلاً نور حياتي كلها ✨",
+            "عشان صوتك هو أحلى حاجه بحب أسمعها في يومي 🎶",
+            "عشان وجودك جنبي بيديني أمان وراحة ملهاش وصف 🥰",
+            "عشان انتي أطيب وأحن قلب عرفته في الدنيا 💕",
+            "عشان معاكي انتي بس بحس إني ملكت الدنيا وما فيها 👑",
+            "عشان تفاصيلك الصغيرة بتخليني أحبك أكتر كل يوم اكتر من الاول 🌹"
+        ];
+
+        let lastIndex = -1;
+        const loveBtn = document.getElementById('loveBtn');
+        const reasonDisplay = document.getElementById('reasonDisplay');
+        const heartBtn = document.getElementById('heartBtn');
+
+        function showNewReason(e) {
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * reasons.length);
+            } while (randomIndex === lastIndex);
+            lastIndex = randomIndex;
+
+            reasonDisplay.style.opacity = '0';
+            reasonDisplay.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                reasonDisplay.textContent = reasons[randomIndex];
+                reasonDisplay.style.opacity = '1';
+                reasonDisplay.style.transform = 'scale(1)';
+            }, 150);
+
+            const rect = e.target.getBoundingClientRect();
+            const clickX = e.clientX || (rect.left + rect.width / 2);
+            const clickY = e.clientY || (rect.top + rect.height / 2);
+            burstHearts(clickX, clickY, 18);
+        }
+
+        loveBtn.addEventListener('click', showNewReason);
+        heartBtn.addEventListener('click', showNewReason);
+    </script>
+</body>
+</html>
